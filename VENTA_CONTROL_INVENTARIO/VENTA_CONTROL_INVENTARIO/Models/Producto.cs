@@ -1,95 +1,68 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace VENTA_CONTROL_INVENTARIO.Models
 {
+        [Table("producto")]
         public class Producto
         {
             [Key]
+            [Column("id_producto")]
             public int ProductoId { get; set; }
 
             [Required]
-            [MaxLength(50)]
-            public string Codigo { get; set; } = string.Empty;
-
-            [Required]
             [MaxLength(100)]
+            [Column("nombre")]
             public string Nombre { get; set; } = string.Empty;
 
-            [MaxLength(250)]
-            public string Descripcion { get; set; } = string.Empty;
+            [Column("precio", TypeName = "decimal(10,2)")]
+            public decimal Precio { get; set; }
 
-            [Column(TypeName = "decimal(10,2)")]
-            public decimal PrecioCompra { get; set; }
-
-            [Column(TypeName = "decimal(10,2)")]
-            public decimal PrecioVenta { get; set; }
-
+            [Column("stock")]
             public int Stock { get; set; }
 
-            public int StockMinimo { get; set; }
+            [Column("producto_marca")]
+            public int MarcaId { get; set; }
 
-            [Required]
-            [MaxLength(30)]
-            public string UnidadMedida { get; set; } = string.Empty;
-
-            public DateTime? FechaVencimiento { get; set; }
-
-            // Clave foránea FK
+            [Column("producto_categoria")]
             public int CategoriaId { get; set; }
 
-            public int? ProveedorId { get; set; }
+            [Column("producto_usuario")]
+            public int UsuarioId { get; set; }
 
-            // Propiedades de navegación
-            [ForeignKey("CategoriaId")]
-            public virtual Categoria? Categoria { get; set; }
+            [Column("fecha_registro")]
+            public DateTime FechaRegistro { get; set; }
 
-            [ForeignKey("ProveedorId")]
-            public virtual Proveedor? Proveedor { get; set; }
+            [ForeignKey(nameof(MarcaId))]
+            public Marca? Marca { get; set; }
 
-            public DateTime FechaCreacion { get; set; } = DateTime.Now;
+            [ForeignKey(nameof(CategoriaId))]
+            public Categoria? Categoria { get; set; }
+
+            [ForeignKey(nameof(UsuarioId))]
+            public Usuario? Usuario { get; set; }
+
+            public ICollection<Adquisicion> Adquisiciones { get; set; } = new List<Adquisicion>();
+            public ICollection<DetalleVenta> DetallesVenta { get; set; } = new List<DetalleVenta>();
 
             public void ValidarReglasDeNegocio()
             {
-                if (string.IsNullOrWhiteSpace(Codigo) || Codigo.Length < 3)
-                {
-                    throw new InvalidOperationException("El código del producto debe contener al menos 3 caracteres.");
-                }
-
                 if (string.IsNullOrWhiteSpace(Nombre) || Nombre.Length < 3)
                 {
                     throw new InvalidOperationException("El nombre del producto debe contener al menos 3 caracteres.");
                 }
 
-                if (PrecioCompra < 0)
+                if (Precio <= 0)
                 {
-                    throw new InvalidOperationException("El precio de compra no puede ser negativo.");
-                }
-
-                if (PrecioVenta <= 0)
-                {
-                    throw new InvalidOperationException("El precio de venta debe ser mayor a cero.");
-                }
-
-                if (PrecioVenta < PrecioCompra)
-                {
-                    throw new InvalidOperationException("El precio de venta no puede ser menor al precio de compra.");
+                    throw new InvalidOperationException("El precio debe ser mayor a cero.");
                 }
 
                 if (Stock < 0)
                 {
                     throw new InvalidOperationException("El stock no puede ser negativo.");
-                }
-
-                if (StockMinimo < 0)
-                {
-                    throw new InvalidOperationException("El stock mínimo no puede ser negativo.");
-                }
-
-                if (string.IsNullOrWhiteSpace(UnidadMedida))
-                {
-                    throw new InvalidOperationException("Debe especificar la unidad de medida.");
                 }
             }
         }

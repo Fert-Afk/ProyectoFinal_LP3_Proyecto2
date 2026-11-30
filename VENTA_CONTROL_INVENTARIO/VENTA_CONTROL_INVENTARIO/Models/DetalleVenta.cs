@@ -6,7 +6,7 @@ namespace VENTA_CONTROL_INVENTARIO.Models;
 [Table("detalle_venta")]
 public class DetalleVenta
 {
-<<<<<<< HEAD
+
     [Key]
     [Column("id_detalle")]
     public int DetalleVentaId { get; set; }
@@ -35,9 +35,6 @@ public class DetalleVenta
 
     [ForeignKey(nameof(UsuarioId))]
     public Usuario? Usuario { get; set; }
-=======
-    public class DetalleVenta
-    {
-    }
->>>>>>> 2b0e932886bcd267f7e80a12d66f934c4c776b86
+
+  
 }

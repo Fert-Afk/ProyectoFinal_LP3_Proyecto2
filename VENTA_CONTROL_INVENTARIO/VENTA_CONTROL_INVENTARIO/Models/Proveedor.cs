@@ -6,7 +6,6 @@ namespace VENTA_CONTROL_INVENTARIO.Models;
 [Table("proveedor")]
 public class Proveedor
 {
-<<<<<<< HEAD
     [Key]
     [Column("id_proveedor")]
     public int ProveedorId { get; set; }
@@ -34,9 +33,6 @@ public class Proveedor
     public Usuario? Usuario { get; set; }
 
     public ICollection<Adquisicion> Adquisiciones { get; set; } = new List<Adquisicion>();
-=======
-    public class Proveedor
-    {
-    }
->>>>>>> 2b0e932886bcd267f7e80a12d66f934c4c776b86
+
+
 }

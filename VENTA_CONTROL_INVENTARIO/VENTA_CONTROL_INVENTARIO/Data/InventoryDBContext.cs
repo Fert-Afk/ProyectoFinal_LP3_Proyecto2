@@ -9,6 +9,7 @@ namespace VENTA_CONTROL_INVENTARIO.Data
         public DbSet<Producto> Productos => Set<Producto>();
         public DbSet<Categoria> Categorias => Set<Categoria>();
         public DbSet<Proveedor> Proveedores => Set<Proveedor>();
+<<<<<<< HEAD
         public DbSet<Marca> Marcas => Set<Marca>();
         public DbSet<Adquisicion> Adquisiciones => Set<Adquisicion>();
         public DbSet<DetalleVenta> DetallesVenta => Set<DetalleVenta>();
@@ -57,6 +58,8 @@ namespace VENTA_CONTROL_INVENTARIO.Data
                 }
             }
         }
+=======
+>>>>>>> 2b0e932886bcd267f7e80a12d66f934c4c776b86
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -80,6 +83,7 @@ namespace VENTA_CONTROL_INVENTARIO.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+<<<<<<< HEAD
             modelBuilder.Entity<Adquisicion>()
                 .HasKey(adquisicion => new { adquisicion.ProductoId, adquisicion.ProveedorId });
 
@@ -92,10 +96,16 @@ namespace VENTA_CONTROL_INVENTARIO.Data
             modelBuilder.Entity<Producto>()
                 .HasOne(producto => producto.Categoria)
                 .WithMany(categoria => categoria.Productos)
+=======
+            modelBuilder.Entity<Producto>()
+                .HasOne(producto => producto.Categoria)
+                .WithMany()
+>>>>>>> 2b0e932886bcd267f7e80a12d66f934c4c776b86
                 .HasForeignKey(producto => producto.CategoriaId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Producto>()
+<<<<<<< HEAD
                 .HasOne(producto => producto.Marca)
                 .WithMany(marca => marca.Productos)
                 .HasForeignKey(producto => producto.MarcaId)
@@ -183,6 +193,11 @@ namespace VENTA_CONTROL_INVENTARIO.Data
                 .HasOne(asignacion => asignacion.Usuario)
                 .WithMany(usuario => usuario.AsignacionesRol)
                 .HasForeignKey(asignacion => asignacion.UsuarioId)
+=======
+                .HasOne(producto => producto.Proveedor)
+                .WithMany()
+                .HasForeignKey(producto => producto.ProveedorId)
+>>>>>>> 2b0e932886bcd267f7e80a12d66f934c4c776b86
                 .OnDelete(DeleteBehavior.Restrict);
         }
     }

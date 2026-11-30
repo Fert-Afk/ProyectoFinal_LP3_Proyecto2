@@ -6,6 +6,7 @@ namespace VENTA_CONTROL_INVENTARIO.Models;
 [Table("venta")]
 public class Venta
 {
+<<<<<<< HEAD
     [Key]
     [Column("id_venta")]
     public int VentaId { get; set; }
@@ -29,4 +30,9 @@ public class Venta
     public Usuario? Usuario { get; set; }
 
     public ICollection<DetalleVenta> Detalles { get; set; } = new List<DetalleVenta>();
+=======
+    public class Venta
+    {
+    }
+>>>>>>> 2b0e932886bcd267f7e80a12d66f934c4c776b86
 }

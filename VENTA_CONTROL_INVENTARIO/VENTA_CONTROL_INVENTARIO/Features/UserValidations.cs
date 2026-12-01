@@ -20,9 +20,13 @@ namespace VENTA_CONTROL_INVENTARIO.Features
                 errores[nameof(alias)] = "El alias no puede superar los 50 caracteres.";
             }
 
-            if (string.IsNullOrEmpty(dni))
+            if (string.IsNullOrWhiteSpace(dni))
             {
                 errores[nameof(dni)] = "El DNI es obligatorio.";
+            }
+            else if (dni.Length != 8 || dni.Any(digito => digito < '0' || digito > '9'))
+            {
+                errores[nameof(dni)] = "El DNI debe contener exactamente 8 dígitos.";
             }
 
             return errores;

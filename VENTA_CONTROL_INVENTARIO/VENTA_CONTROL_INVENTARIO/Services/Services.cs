@@ -6,5 +6,6 @@ namespace VENTA_CONTROL_INVENTARIO.Services
 {
     internal class Services
     {
+
     }
 }
